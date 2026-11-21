@@ -32,4 +32,4 @@ The skill is designed to start at your project's **current stage**. It should no
 
 For new ideas, it helps to describe **the problem → the technique → why it works → when not to use it**. For interactive or visual techniques, include a demo or screenshot, source attribution, and any browser/performance or licensing considerations. Please keep the main skill concise; longer examples belong in the reference files.
 
-This repository is licensed under the [MIT License](LICENSE).
+All rights reserved. No license is granted for use, copying, modification, or redistribution of this repository.
