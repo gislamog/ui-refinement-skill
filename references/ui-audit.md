@@ -17,6 +17,12 @@ Use this reference to diagnose *the real website*, not to apply every suggestion
 | Buttons feel unresponsive | Which states are absent? | Add hover, keyboard focus, pressed, pending, success/error, and disabled feedback as appropriate |
 | Layout breaks on mobile | Is desktop structure being squeezed? | Reflow content, collapse nav, change order, improve touch targets and text wrapping |
 | Too much animation | What is the signature effect and what competes? | Remove, slow, reduce, or make the effect user-invited |
+| Key content sits behind extra clicks | Is each click worth its cost to the visitor? | Show the essential content by default, run a demo in place instead of adding a page before it, and keep expanders for optional depth |
+| Copy serves the owner more than the visitor | Would a hurried first-time visitor understand it and care? | Lead with what the visitor gains; cut internal codes, jargon, and minor details |
+| Inline cross-links everywhere | Do they blur where to go next, or look the same as inert tags? | Keep the few links that help, group the rest as related items, and style links differently from metadata |
+| Every page has the same stack of panels | Does the layout suit what this page is for? | Choose a layout by purpose (see [layout ideas](microinteractions.md#vary-layouts-by-purpose)) |
+| Empty bands around an image | Do the image and its frame have different proportions? | Match the frame to the image's aspect ratio, or crop with `object-fit: cover` when nothing important is lost |
+| Near-identical buttons, headers, or footers | Are they separate copies that have drifted apart? | Consolidate them into one shared component with deliberate variants |
 
 ## Accessibility check: run tools, then inspect
 
@@ -34,11 +40,29 @@ Common findings worth handling:
 
 Useful documentation: [WAVE Help](https://wave.webaim.org/help), [WebAIM evaluation guide](https://webaim.org/articles/evaluationguide/), [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 
+## Loading and page transitions
+
+Test with an empty cache and a throttled connection, then click between pages. Many of these problems are invisible on a fast local preview.
+
+- **Header or footer blinks between pages:** In a client-routed app, keep shared parts in a layout that stays mounted. On a multi-page site, render them in the initial HTML, keep their markup and size identical, and consider [cross-document view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) where supported.
+- **Text flashes in a fallback font:** Preload only the main font files and choose a `font-display` value deliberately. Match the fallback's metrics with `size-adjust` and `ascent-override` so any swap doesn't move the text.
+- **A graphics scene appears layer by layer:** Show a still image first. Load textures, compile shaders, and render a complete frame out of sight, then fade the scene in. Keep the still image if loading fails, and never hold back text or navigation while waiting.
+- **Content jumps:** Set image and video dimensions or `aspect-ratio`, and reserve space for late content. Active, hover, and pressed states shouldn't change an element's layout size; reserve the border or underline space, or animate with `transform`.
+- **The wrong theme flashes:** Apply the saved or system theme before the first paint.
+
+## Navigation and history
+
+- **Back is reliable:** It returns to the same page and scroll position, with filters, tabs, and open panels restored where practical. Test it from deep in a long page.
+- **No surprise navigation:** Labels or icons make it clear when a link opens a new tab, leaves the site, or starts a download. Include that information in the accessible name.
+- **Content has an address:** Articles, detail views, and content modals have readable URLs that work when opened directly, refreshed, or shared. Back closes a routed modal and returns to the page beneath it.
+
 ## Responsive and performance review
 
 - Check wide desktop, narrow laptop, tablet, mobile, zoomed text, and long translated or user-generated content.
 - Check the page with touch and keyboard: hover-only reveals cannot hold necessary information.
 - Test `prefers-reduced-motion`, slow hardware, and a failed/unsupported graphics context.
+- On small screens, consider making content-heavy modals full-screen, with an obvious close control.
+- Check every page in both light and dark mode if the site supports them.
 - Watch for horizontal overflow, clipped controls, awkward line wraps, sticky headers covering anchors, and oversized blank areas.
 - Confirm loading and scroll remain responsive. Prefer observing actual browser behavior over guessing from source code.
 

@@ -22,8 +22,8 @@ The skill is designed to start at your project's **current stage**. It should no
 ## What's inside
 
 - `SKILL.md` — short operating principles and roadmap-first workflow.
-- `references/ui-audit.md` — symptom-to-solution guide, accessibility tools and checks.
-- `references/microinteractions.md` — component details, feedback states, and motion hierarchy.
+- `references/ui-audit.md` — symptom-to-solution guide, accessibility tools, and loading and navigation checks.
+- `references/microinteractions.md` — component details, feedback states, layouts, light/dark mode, and motion hierarchy.
 - `references/webgl-ideas.md` — advanced graphics possibilities with live demos and sources.
 
 ## Contribute

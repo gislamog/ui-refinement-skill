@@ -23,6 +23,8 @@ Create a **small, prioritized roadmap**, starting wherever the project needs hel
 
 Show the user **what you observed → what you propose → why it helps**. Recommend a small next phase with concrete page-specific examples. Discuss meaningful structural, visual, or behavioral choices before implementing them. Carry out routine fixes within an already approved scope without repeatedly asking permission. After a phase, review the result and propose the next useful step—don't automatically implement the entire roadmap.
 
+For a substantial visual change, consider a mockup before coding. If image generation is available, start from a screenshot of the current page and generate an improved version to agree on direction. Treat it as inspiration, not a specification: generated images can invent content and ignore accessibility or responsive behavior.
+
 See [UI audit and decision guide](references/ui-audit.md) when assessing a site or forming a roadmap.
 
 ## Structure should be familiar and purposeful
@@ -30,6 +32,8 @@ See [UI audit and decision guide](references/ui-audit.md) when assessing a site 
 Borrow successful navigation conventions from sites with similar purposes: visitors already have expectations about how to find things. Keep destinations distinguishable, names understandable, and navigation fast. A header, sidebar, and secondary menu do not all need to exist unless the content justifies them.
 
 Create a visible information hierarchy rather than giving every heading, card, and button equal weight. Make the central idea immediately understandable; let supporting context and deeper explanation follow. One clear next action often works better than several competing actions. Overlap between pages is fine when the *purpose and level of explanation* differ; link related experiences rather than duplicating them wholesale.
+
+Assume visitors are in a hurry and came for their own reasons. Treat every click as a cost, and cut details that matter only to the site's owner.
 
 Show the essential result before expansion; reveal details, reasoning, methods, diagrams, or connected concepts when the visitor asks. Quantify only when the data are real and meaningful. Otherwise explain the problem, decisions, and outcome. Don't publish confidential details or invent charts, testimonials, or metrics.
 
@@ -52,6 +56,8 @@ See [Microinteractions](references/microinteractions.md) for component-specific 
 ## Make behavior predictable and responsive
 
 Controls should show appropriate feedback for **hover, focus, press, progress, success, failure, and disabled states**. A slight lift or border change on hover, gentle compression on press, and smooth recovery can make a button feel tactile. A directional arrow may move subtly in the direction it points. But not every badge or piece of text needs to move.
+
+Pages should arrive as one finished piece: no blinking header, font flash, shifting content, or scene assembling itself in layers. Back should return visitors to where they were, and links should never surprise them with a new tab or site. See the loading and navigation checks in the [UI audit](references/ui-audit.md#loading-and-page-transitions).
 
 Keep routine navigation immediate. Reserve special page transitions for rare, intentional moments, and never force visitors to watch one before they can continue. If a form submits, uploads, saves, or fails, acknowledge the outcome clearly and give a useful recovery path. Ensure that essential content is not accessible only by hover.
 

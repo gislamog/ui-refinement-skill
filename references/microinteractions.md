@@ -24,6 +24,24 @@ Choose details in service of the page's mood and purpose. Inspect the existing c
 - Consistent icon sizing, text alignment, spacing, line length, and whitespace often matter more than adding decoration.
 - Make important information scannable before providing deep explanation. Use actual diagrams or real data rather than dashboard-shaped filler.
 
+- Behind long-form text, use a darker, softer, or less detailed version of a busy background.
+- Avoid a blinking text cursor on content that can't be edited; it suggests an input field.
+- Scrollbars can be styled to suit the site, but keep them visible and usable. Don't remove them from scrollable areas.
+
+## Light and dark mode
+
+When a site offers both, follow `prefers-color-scheme` by default, let visitors override it, and remember their choice. Define colors as shared tokens rather than page-by-page overrides, and set `color-scheme` so native controls and scrollbars match. Check contrast, images, shadows, and focus rings in each theme; inverting the colors is rarely enough. A site whose identity depends on one theme may reasonably keep just one.
+
+## Vary layouts by purpose
+
+Each page can reveal something different while navigation, typography, color, and components stay the same. Choose a layout for the content, not for novelty:
+
+- **Timeline:** progress, history, or a sequence of steps.
+- **Visual gallery:** large imagery with brief supporting text in an asymmetric grid.
+- **Editorial:** strong type and deliberate asymmetry for stories, case studies, and articles.
+- **Interactive lab:** playful, hands-on experiments; the best place to loosen layout rules.
+- **Minimal:** generous negative space around a single message or task.
+
 ## Match motion to intent
 
 - **Ambient:** slow scene life, such as subtle light shifts or moving weather; independent of user attention.
